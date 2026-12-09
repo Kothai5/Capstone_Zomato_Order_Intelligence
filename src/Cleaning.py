@@ -110,7 +110,7 @@ def clean_orders(df):
 
     audit_df = pd.DataFrame(audit_results)
 
-    with open(report_path, "a", encoding="utf-8") as file:
+    with open(report_path, "w", encoding="utf-8") as file:
         file.write("\n## Cleaning Steps Audit\n\n")
         file.write(audit_df.to_markdown(index=False))
         file.write("\n\n")

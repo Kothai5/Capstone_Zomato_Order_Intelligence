@@ -55,7 +55,7 @@ categorical_features = [
     "distance_band"
 ]
 
-def make_preprocessor():
+def make_preprocessor(drop="first"):
     numeric_transformer = Pipeline(
         steps=[
             ("imputer", SimpleImputer(strategy="median")),
@@ -67,7 +67,7 @@ def make_preprocessor():
         steps=[
             ("imputer", SimpleImputer(strategy="most_frequent")),
             ("onehot", OneHotEncoder(
-                drop="first",
+                drop=drop,
          
        handle_unknown="ignore"
             ))

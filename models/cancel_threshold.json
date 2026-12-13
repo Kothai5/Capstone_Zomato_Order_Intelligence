@@ -1,0 +1,10 @@
+{
+    "threshold": 0.11,
+    "model": "Default Logistic Regression",
+    "positive_class": 1,
+    "false_negative_cost_inr": 120,
+    "false_positive_cost_inr": 15,
+    "selection_method": "minimum OOF cost per 1000 orders",
+    "tie_break": "lower threshold",
+    "oof_cost_per_1000_inr": 6313.231605351171
+}

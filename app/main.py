@@ -7,6 +7,7 @@ from src.Cleaning import clean_orders,flag_outliers,impute_train_test
 from src.AssertValidation import validate_orders
 from src.Analysis import merge_analysis,numpy_analysis
 from src.Exploratory_Analysis_hypothesis import exploratory_analysis,run_hypothesis_tests
+from src.partB_delivery_time_regression import delivery_time_model
 
 BASEPATH = Path("C:/Users/kotha/OneDrive/Documents/CapstoneProject/data")
 
@@ -73,3 +74,8 @@ print("Starting with Hypothesis", flush=True)
 hypothesis_results = run_hypothesis_tests(train_imputed)
 
 print(hypothesis_results)
+
+#PART B PREDICTIVE ANALYSIS
+
+#STAGE 1 PREDICTION OF DELIVERY TIME MODEL
+results = delivery_time_model(train_imputed,test_imputed)

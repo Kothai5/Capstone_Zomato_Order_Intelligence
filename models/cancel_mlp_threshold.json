@@ -1,0 +1,10 @@
+{
+    "model": "CancelMLP",
+    "threshold": 0.58,
+    "input_dim": 16,
+    "best_epoch": 2,
+    "validation_pr_auc": 0.2106449925288539,
+    "false_negative_cost": 120,
+    "false_positive_cost": 15,
+    "threshold_selection": "Validation minimum business cost"
+}

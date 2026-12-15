@@ -18,3 +18,9 @@ __pycache__/
 
 #python files
 src/inspect_mlp.py
+src/merge_reports.py
+
+
+#intermediate report files 
+reports/task3_anomaly_detection.md
+reports/task4_sensitivity_analysis.md

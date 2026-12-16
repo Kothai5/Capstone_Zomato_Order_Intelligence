@@ -1,0 +1,34 @@
+[
+    {
+        "question": "Do you deliver food to London?",
+        "type": "near_domain"
+    },
+    {
+        "question": "Can I schedule a food delivery for next Friday?",
+        "type": "near_domain"
+    },
+    {
+        "question": "How many calories are in a chicken biryani?",
+        "type": "near_domain"
+    },
+    {
+        "question": "Can I pay for my food order using cryptocurrency?",
+        "type": "near_domain"
+    },
+    {
+        "question": "What is the capital of France?",
+        "type": "far_domain"
+    },
+    {
+        "question": "Who invented the telephone?",
+        "type": "far_domain"
+    },
+    {
+        "question": "How do I calculate the area of a triangle?",
+        "type": "far_domain"
+    },
+    {
+        "question": "What is the largest planet in the solar system?",
+        "type": "far_domain"
+    }
+]

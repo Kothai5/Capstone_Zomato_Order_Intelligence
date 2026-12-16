@@ -1,0 +1,8 @@
+{
+    "threshold": 0.3,
+    "retriever": "cross_encoder",
+    "similarity_metric": "dense_cosine",
+    "selection_metric": "combined_correct_behaviour",
+    "tie_breaker": "lower_threshold",
+    "generation_mode": "deterministic_stub"
+}

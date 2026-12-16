@@ -1,5 +1,5 @@
 
-from app.retrieval import (
+from app.PartD_retrieval import (
     inspect_help_center,
     prepare_corpus,
     analyse_document_lengths,

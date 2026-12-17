@@ -1,0 +1,31 @@
+# Git repository
+.git/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.local
+
+# ChromaDB persistent store
+chroma_store/
+
+# Prediction logs
+logs/
+
+# Development files
+.vscode/
+.ipynb_checkpoints/
+
+# Temporary verification output
+api_test_output.txt

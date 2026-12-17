@@ -28,3 +28,19 @@ reports/task4_sensitivity_analysis.md
 
 # Persistent ChromaDB vector store
 chroma_store/
+
+
+
+# Part E - Prediction and monitoring logs
+logs/
+*.jsonl
+
+# Temporary verification output
+api_test_output.txt
+
+# Additional Python cache files
+*.pyo
+.pytest_cache/
+
+# Additional environment secrets
+.env.local

@@ -149,7 +149,8 @@ def exploratory_analysis(df,df_order):
     # 4. Generate Markdown report
     # --------------------------------------------------
     from pathlib import Path
-    report_path = Path("C:/Users/kotha/OneDrive/Documents/CapstoneProject/reports")
+    BASE_PATH = Path(__file__).resolve().parent.parent
+    report_path = Path(BASE_PATH/"reports")
     report_path.mkdir(parents=True, exist_ok=True)
 
     markdown = f"""

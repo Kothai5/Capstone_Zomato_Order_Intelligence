@@ -1870,3 +1870,69 @@ Production deployment requires further
 validation of intervention effectiveness,
 actual communication costs, geographical
 fairness and customer experience.
+
+
+
+## Task 7 - Version Control and Reproducibility
+
+### 1. Git History Verification
+
+The Git commit history on the main branch
+was evaluated for the required period
+from 1 December to 20 December 2026.
+
+| Requirement | Expected | Actual | Status |
+|---|---|---|---|
+| Minimum commits | 12 | 16 | PASS |
+| Distinct calendar days | 8 | 10 | PASS |
+| Commit date range | 1-20 December 2026 | 4-18 December 2026 | PASS |
+| Branch history | main | main | PASS |
+| Minimum five words per commit message | All commits | 10 of 16 using whitespace count | PARTIAL |
+
+### 2. Commit Distribution
+
+| Date | Number of Commits |
+|---|---:|
+| 2026-12-04 | 1 |
+| 2026-12-07 | 2 |
+| 2026-12-09 | 1 |
+| 2026-12-12 | 2 |
+| 2026-12-13 | 2 |
+| 2026-12-14 | 2 |
+| 2026-12-15 | 3 |
+| 2026-12-16 | 1 |
+| 2026-12-17 | 1 |
+| 2026-12-18 | 1 |
+| Total | 16 |
+
+### 3. Verification Commands
+
+git rev-list --count main
+
+git log main --format="%cd" --date=short
+
+git --no-pager log main --pretty=format:"%h | %cd | %s" --date=short
+
+### 4. Interpretation
+
+The repository exceeds the minimum
+requirements of 12 commits across
+8 distinct calendar days.
+
+The commit history demonstrates
+incremental development across the
+different stages of the capstone project.
+
+Some earlier commit messages do not
+satisfy the minimum five-word requirement.
+
+The existing Git history has been preserved
+without rewriting historical commits
+or modifying commit dates.
+
+Subsequent commits will use descriptive
+messages containing at least five words.
+
+The recorded commit count represents
+the verification snapshot on 18 December
+2026, before the final documentation commit.

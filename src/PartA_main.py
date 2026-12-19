@@ -10,9 +10,10 @@ from src.Exploratory_Analysis_hypothesis import exploratory_analysis,run_hypothe
 
 
 BASEPATH = Path(__file__).resolve().parent.parent
+print(BASEPATH)
 
 #Read the order file and load into a dataframe
-df_order = pd.read_csv(BASEPATH/"raw"/"orders.csv", keep_default_na=False,na_values=[""])
+df_order = pd.read_csv(BASEPATH/"data"/"orders.csv", keep_default_na=False,na_values=[""])
 
 #Call the cleaning python program to clean the orders files
 df_cleaned = clean_orders(df_order)
@@ -35,21 +36,21 @@ print("Testing Rows:", len(test))
 train_outlier,test_outlier = flag_outliers(train,test)
 
 #write it to the csv file
-train_outlier.to_csv(BASEPATH/"train.csv", index=False)
-test_outlier.to_csv(BASEPATH/"test.csv", index=False)
+train_outlier.to_csv(BASEPATH/"data"/"train.csv", index=False)
+test_outlier.to_csv(BASEPATH/"data"/"test.csv", index=False)
 
 #Calculate imputed train and test datasets
 train_imputed,test_imputed = impute_train_test(train_outlier,test_outlier)
 
-train_imputed.to_csv(BASEPATH/"train_imputed.csv", index=False)
-test_imputed.to_csv(BASEPATH/"test_imputed.csv", index=False)
+train_imputed.to_csv(BASEPATH/"data"/"train_imputed.csv", index=False)
+test_imputed.to_csv(BASEPATH/"data"/"test_imputed.csv", index=False)
 
 print("Impute files created successfully")
 
 #6. Read  the restaurants.csv and customers.csv into a dataframe 
 
-df_customer = pd.read_csv(BASEPATH/"raw/customers.csv")
-df_restaurant = pd.read_csv(BASEPATH/"raw/restaurants.csv")
+df_customer = pd.read_csv(BASEPATH/"data/customers.csv")
+df_restaurant = pd.read_csv(BASEPATH/"data/restaurants.csv")
 
 merged_df,city_weather_summary,city_delivery_summary = merge_analysis (train_imputed,df_restaurant,df_customer)
 print (city_weather_summary)

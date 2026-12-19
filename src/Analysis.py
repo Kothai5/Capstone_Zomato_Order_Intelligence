@@ -43,11 +43,10 @@ def merge_analysis(train_imputed,df_restaurant,df_customer):
     )
 
     # Convert cancellation rate into percentage
-    city_weather_summary["cancellation_rate"] = (
-        city_weather_summary["cancellation_rate"] * 100
-    )
-
     city_weather_summary["cancellation_rate"] *= 100
+    
+
+    
 
 # Table B: Percentage of delivery times above 60
     merged_df["delivery_above_60"] = (

@@ -12,7 +12,7 @@ BASE_PATH = Path(__file__).resolve().parents[1]
 
 @lru_cache(maxsize=1)
 def load_restaurants():
-    return pd.read_csv(BASE_PATH / "data/raw/restaurants.csv")
+    return pd.read_csv(BASE_PATH / "data/restaurants.csv")
 
 def build_features(df,freq_counts):
     df = df.copy()

@@ -787,3 +787,37 @@ The XGBoost model used in Task 15 was retained
 as an explainability experiment and was not
 selected as the final deployment model.
 
+
+## Stage 2 - Final Conclusion
+
+A cancellation-risk classification system was successfully developed to identify potentially 
+cancelled orders using information available at order time.
+
+Five classification approaches were evaluated using stratified five-fold cross-validation. Default 
+Logistic Regression was selected based on the highest mean cross-validation PR-AUC of 0.1929, despite 
+a near-tie with class-weighted Logistic Regression.
+
+Business-cost threshold optimisation identified 0.11 as the optimal classification threshold using 
+out-of-fold training predictions.
+
+On the held-out test dataset, threshold optimisation improved cancellation recall from 2.55% to 48.41% 
+and reduced the estimated operational cost by 23.78%, achieving savings of INR 1,831.10 per 1,000 orders.
+
+Decision Tree pruning demonstrated the importance of controlling model complexity, while SHAP analysis 
+using a separate XGBoost classifier provided global and individual feature explanations. All required 
+mathematical verification assertions passed.
+
+The final fitted Logistic Regression pipeline was successfully serialised to models/cancel_pipeline.joblib,
+ with a file size of 0.007626 MB. The optimised threshold was saved separately to models/cancel_threshold.json.
+
+Reloading the saved pipeline reproduced the original test probabilities and threshold-based classifications 
+without any observed difference.
+
+The system satisfies the specified Stage 2 acceptance criteria and is ready for subsequent API integration and 
+deployment testing.
+
+Limitations include the modest predictive performance, the remaining missed cancellations, 
+the absence of independent probability calibration, and the use of a full-training restaurant 
+frequency mapping during cross-validation. Future improvements could include fold-specific 
+frequency encoding, additional order-time features, probability calibration and monitoring for data drift.
+

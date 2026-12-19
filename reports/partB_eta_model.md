@@ -112,3 +112,107 @@ REVIEW REQUIRED: interpret actual residual spread, least reliable segments (incl
 ## Task 8 - Saved Model Artefact
 
 `models/eta_pipeline.joblib`; size 0.1462 MB; SHA-256 `b27e84fea6f858710db02c75d8ccca08e77bf78e7dc564feede3a73a4cb27f5f`. Same-process reload verified on training samples. Never load untrusted joblib files.
+
+## PART B Stage 1 - Delivery Time (ETA)
+
+## Task 1 - Problem Framing
+
+### Business Description
+
+Business Brief: Show customers the expected time taken to deliver their orders.
+
+The objective is to provide reliable delivery-time estimates to customers,
+improve customer satisfaction and manage delivery expectations.
+
+### Machine Learning Problem
+
+- Target Variable: delivery_time_min
+- Problem Type: Supervised Regression
+- Reason: This is a regression problem because the target variable
+  delivery_time_min is a continuous numerical variable.
+- Success Metric: Root Mean Squared Error (RMSE) in minutes.
+- Baseline: Predict the training-set mean delivery time for every order.
+- Success Criterion: The final model must reduce test RMSE by at least
+  30% compared to the baseline.
+
+## Task 6 - Final Model Evaluation
+
+### Model Performance
+
+- Selected Model: XGBoost
+- Validation RMSE: 4.900726 minutes
+- Baseline Test RMSE: 14.749624 minutes
+- Final Test RMSE: 4.994779 minutes
+- Test MAE: 3.600536 minutes
+- Test R²: 0.885316
+- Percentage Improvement: 66.1362%
+- Success Criterion Met: True
+
+### Experiment Tracking
+
+- Data SHA-256: `36d96ffe54cd047906ccdbb84b6eac932f3fd67033a5465f75761f3c2a9b60ef`
+- Total Experiment Records: 13
+
+### Validation Protocol Limitations
+
+Earlier exploratory linear test evaluation occurred before this
+refactor; therefore, the test dataset was not fully untouched.
+
+Fixed restaurant frequency counts use the full training split as
+specified, including internal validation and CV feature counts.
+
+## Task 7 - Residual and Segment Analysis
+
+Residual = Actual Delivery Time - Predicted Delivery Time
+
+- Residual Mean: -0.0243 minutes
+- Residual Standard Deviation: 4.9947 minutes
+
+### RMSE by City
+
+| city      |   Order_Count |   Residual_Mean |   Residual_STD |   RMSE |
+|:----------|--------------:|----------------:|---------------:|-------:|
+| Pune      |           473 |         -0.2197 |         5.5395 | 5.5438 |
+| Hyderabad |           426 |         -0.1293 |         5.0210 | 5.0226 |
+| Bengaluru |           518 |          0.0152 |         4.9006 | 4.9007 |
+| Mumbai    |           525 |          0.0025 |         4.8188 | 4.8188 |
+| Delhi     |           450 |          0.2038 |         4.6526 | 4.6571 |
+
+### RMSE by Distance Band
+
+Distance band definitions:
+
+- Short: Distance <= 3 km
+- Medium: Distance > 3 km and <= 7 km
+- Long: Distance > 7 km
+
+| distance_band   |   Order_Count |   Residual_Mean |   Residual_STD |   RMSE |
+|:----------------|--------------:|----------------:|---------------:|-------:|
+| Short           |           950 |          0.0538 |         3.6943 | 3.6947 |
+| Medium          |          1021 |         -0.1149 |         4.2717 | 4.2733 |
+| Long            |           330 |          0.1684 |         5.7297 | 5.7321 |
+
+### Missing Distance Analysis
+
+Orders with missing distance are excluded from the distance bands
+and evaluated separately.
+
+| Segment          |   Order_Count |    RMSE |   Residual_Mean |   Residual_STD |
+|:-----------------|--------------:|--------:|----------------:|---------------:|
+| Distance Missing |            91 | 13.7559 |         -0.5209 |        13.7460 |
+
+### Business Interpretation and Limitations
+
+REVIEW REQUIRED: Interpret the actual residual spread, identify
+the least reliable segments (including missing distance), explain
+the business implications and document at least two limitations.
+
+## Task 8 - Saved Model Artefact
+
+- Model Path: `models/eta_pipeline.joblib`
+- Model Size: 0.1462 MB
+- Model SHA-256: `b27e84fea6f858710db02c75d8ccca08e77bf78e7dc564feede3a73a4cb27f5f`
+- Model Verification: Same-process reload verified on training samples.
+
+Security Warning: Never load untrusted joblib files.
+

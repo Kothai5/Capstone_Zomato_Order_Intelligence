@@ -515,6 +515,10 @@ def main():
         best_model_name=best_model_name,
         final_cancel_pipeline=final_cancel_pipeline
     )
+    print(
+    "SHAP model:",
+    type(final_cancel_pipeline.named_steps["model"]).__name__
+    )
 
     # --------------------------------------------------
     # Task 16 - Save Final Cancellation Model
